@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELA — Creative Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100;0,9..144,300;0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,100;1,9..144,300;1,9..144,400;1,9..144,700;1,9..144,900&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        
+        :root {
+            --black: #0c0c0b;
+            --white: #f5f4ef;
+            --off-white: #eceae3;
+            --gray: #9a9890;
+            --gray-light: #d4d2cb;
+            --accent: #c8c5b8;
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+            cursor: none;
+        }
+        
+        /* Cursor */
+        .cursor-dot {
+            width: 6px; height: 6px;
+            background: var(--black);
+            border-radius: 50%;
+            position: fixed; z-index: 9999;
+            pointer-events: none;
+            transform: translate(-50%,-50%);
+            transition: transform 0.08s;
+        }
+        .cursor-ring {
+            width: 44px; height: 44px;
+            border: 1px solid var(--black);
+            border-radius: 50%;
+            position: fixed; z-index: 9998;
+            pointer-events: none;
+            transform: translate(-50%,-50%);
+            transition: all 0.4s cubic-bezier(.25,.46,.45,.94);
+        }
+        .cursor-ring.hovering {
+            width: 72px; height: 72px;
+            mix-blend-mode: difference;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 28px 48px;
+        }
+        nav.scrolled::after {
+            content: '';
+            position: absolute; bottom: 0; left: 48px; right: 48px;
+            height: 1px;
+            background: rgba(12,12,11,0.1);
+        }
+        .nav-logo {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--black);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex; gap: 36px; list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--black);
+            text-decoration: none;
+            opacity: 0.6;
+            transition: all 0.3s;
+        }
+        .nav-links a:hover { opacity: 1; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: flex-end;
+            padding: 0 48px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(245,244,239,0.75), rgba(245,244,239,0.9)),
+                        url('https://picsum.photos/id/1015/2000/1400') center/cover no-repeat;
+            z-index: 1;
+        }
+        .hero-bg-text {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            font-family: 'Fraunces', serif;
+            font-size: clamp(18vw, 22vw, 360px);
+            font-weight: 900;
+            font-style: italic;
+            color: rgba(236,234,227,0.4);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .hero-content {
+            position: relative; z-index: 3;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 40px;
+            align-items: flex-end;
+        }
+        .hero-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(4rem, 9vw, 9rem);
+            font-weight: 900;
+            line-height: 0.92;
+            letter-spacing: -0.03em;
+        }
+        .hero-title .word {
+            display: inline-block;
+            transform: translateY(110%);
+            animation: slideUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards;
+        }
+        .word-1 { animation-delay: 0.5s; }
+        .word-2 { animation-delay: 0.65s; }
+        .word-3 { animation-delay: 0.8s; font-style: italic; font-weight: 300; }
+
+        @keyframes slideUp {
+            to { transform: translateY(0); }
+        }
+
+        .hero-right {
+            text-align: right;
+            max-width: 260px;
+        }
+        .hero-desc {
+            font-size: 0.82rem;
+            line-height: 1.7;
+            color: var(--gray);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn-dark {
+            background: var(--black);
+            color: white;
+        }
+        .btn-outline {
+            border: 1px solid #d4d2cb;
+            color: var(--black);
+        }
+
+        /* Work Grid */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: 80px;
+            gap: 6px;
+            padding: 0 4px;
+        }
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .project-card:hover img {
+            transform: scale(1.08);
+        }
+        .card-info {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 24px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            color: white;
+        }
+        .light-card .card-info {
+            background: linear-gradient(transparent, rgba(245,244,239,0.95));
+            color: var(--black);
+        }
+
+        /* Add all your other styles here if needed */
+        /* For brevity, I kept essential styles. You can add more from your original code. */
+
+        @media (max-width: 900px) {
+            .hero-content { grid-template-columns: 1fr; }
+            .hero-right { text-align: left; }
+            .work-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-auto-rows: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cursor -->
+    <div class="cursor-dot" id="dot"></div>
+    <div class="cursor-ring" id="ring"></div>
+
+    <!-- NAV -->
+    <nav id="nav">
+        <a href="#" class="nav-logo">VELA</a>
+        <ul class="nav-links">
+            <li><a href="#work">Works</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg-text" id="heroBgText">VELA</div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="line"><span class="word word-1">Designing</span></span><br>
+                <span class="line"><span class="word word-2">Timeless</span></span><br>
+                <span class="line"><span class="word word-3">Identities.</span></span>
+            </h1>
+            <div class="hero-right">
+                <p class="hero-desc">Making brands that last — through identity, packaging, and experiences that speak.</p>
+                <div style="margin-top: 30px;">
+                    <a href="#work" class="btn btn-dark">View Work</a>
+                    <a href="mailto:hello@vela.studio" class="btn btn-outline" style="margin-left:12px;">Get in touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK SECTION -->
+    <section id="work" style="padding: 100px 48px;">
+        <h2 style="font-family: 'Fraunces', serif; font-size: 3.5rem; margin-bottom: 60px;">Selected Work</h2>
+        
+        <div class="work-grid">
+            <div class="project-card"><img src="https://picsum.photos/id/1015/1200/900" alt="Nexum"><div class="card-info"><strong>Nexum</strong><br>Identity · Packaging</div></div>
+            <div class="project-card light-card"><img src="https://picsum.photos/id/201/800/600" alt="Solara"><div class="card-info"><strong>Solara</strong><br>Editorial Design</div></div>
+            <div class="project-card light-card"><img src="https://picsum.photos/id/133/600/800" alt="Forma"><div class="card-info"><strong>Forma</strong><br>Brand Identity</div></div>
+            <div class="project-card"><img src="https://picsum.photos/id/251/800/600" alt="Crest"><div class="card-info"><strong>Crest</strong><br>Identity</div></div>
+            <div class="project-card light-card"><img src="https://picsum.photos/id/292/700/900" alt="Origo"><div class="card-info"><strong>Origo Wines</strong><br>Packaging</div></div>
+            <div class="project-card"><img src="https://picsum.photos/id/367/800/500" alt="Kana"><div class="card-info"><strong>Kana Studio</strong><br>UI/UX + Identity</div></div>
+        </div>
+    </section>
+
+    <script>
+        // Simple Cursor
+        const dot = document.getElementById('dot');
+        const ring = document.getElementById('ring');
+        
+        document.addEventListener('mousemove', (e) => {
+            dot.style.left = e.clientX + 'px';
+            dot.style.top = e.clientY + 'px';
+        });
+
+        let rx = 0, ry = 0, mx = 0, my = 0;
+        function animateRing() {
+            rx += (mx - rx) * 0.1;
+            ry += (my - ry) * 0.1;
+            ring.style.left = rx + 'px';
+            ring.style.top = ry + 'px';
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        document.querySelectorAll('a, .project-card').forEach(el => {
+            el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+            el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+        });
+    </script>
+</body>
+</html>
